@@ -1,6 +1,6 @@
 import { resolve } from "path";
 import { defineConfig } from "vite";
-import data from "./data.json";
+import data from "./data.json" with { type: "json" };
 
 export default defineConfig({
   plugins: [
@@ -13,8 +13,8 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        main: resolve(__dirname, "index.html"),
-        src: resolve(__dirname, "src/about.html"),
+        main: resolve(import.meta.dirname, "index.html"),
+        src: resolve(import.meta.dirname, "src/about.html"),
       },
     },
   },
