@@ -58,6 +58,7 @@ let printMode = false;
 // Hover and selection state
 let hoveredParcelId = null;
 let selectedParcelId = null;
+let selectedLngLat = null;
 
 var map = new maplibregl.Map({
   container: "map",
@@ -402,11 +403,17 @@ function togglePrintMode() {
     dataElement.style.display = "none";
     receiptElement.style.display = "block";
     receiptElement.innerHTML = "Click on the map to get a historical report";
+    if (selectedParcelId !== null) {
+      fetchReceiptWithHTMX(selectedLngLat.lat, selectedLngLat.lng);
+    }
   } else {
     // Show single year data, hide receipt
     dataElement.style.display = "block";
     receiptElement.style.display = "none";
     receiptElement.innerHTML = "";
+    if (selectedParcelId !== null) {
+      queryFeatures(year, selectedLngLat.lat, selectedLngLat.lng);
+    }
   }
 }
 
@@ -554,6 +561,7 @@ map.on("load", function () {
       if (features.length > 0) {
         const feature = features[0];
         selectedParcelId = feature.id;
+        selectedLngLat = e.lngLat;
         map.setFeatureState(
           {
             source: `pluto-${years[currentYearIndex]}`,
@@ -565,7 +573,9 @@ map.on("load", function () {
       }
     }
 
-    if (printMode) {
+    if (printMode && currentYearData && selectedParcelId === null) {
+      document.getElementById("receipt").innerHTML = "<p>No parcel found</p>";
+    } else if (printMode) {
       fetchReceiptWithHTMX(e.lngLat.lat, e.lngLat.lng);
     } else {
       queryFeatures(year, e.lngLat.lat, e.lngLat.lng);

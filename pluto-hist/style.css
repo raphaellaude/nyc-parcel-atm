@@ -16,7 +16,7 @@
   --very-light-grey: #f8f8f8;
   --text-color: #272750;
   --box-padding: 0.75em;
-  --sidebar-width: 500px;
+  --sidebar-width: 540px;
   --mapquest-gradient: linear-gradient(to top, #f0f0e1, #ffffff);
   --shadow:
     rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 1px 2px 0px;
@@ -275,6 +275,10 @@ h1 {
   overflow-x: auto;
 }
 
+#receipt > p {
+  text-align: left;
+}
+
 #receipt svg {
   max-width: 100%;
   height: auto;
@@ -298,6 +302,65 @@ h1 {
   text-align: left;
   font-size: 0.8rem;
   margin: 0 auto;
+}
+
+#receipt > div > div:first-of-type,
+#receipt .dataframe,
+#data table {
+  --rule: 1px solid var(--medium-grey);
+  box-sizing: border-box;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-left: var(--rule);
+  border-top: var(--rule);
+}
+
+#receipt > div > div:first-of-type {
+  grid-template-rows: none !important;
+  grid-auto-rows: 95px;
+  border-right: var(--rule);
+}
+
+#receipt > div > div:first-of-type > div:nth-child(4n) {
+  border-right: none !important;
+}
+
+#receipt > div > div:first-of-type > div {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  align-self: stretch !important;
+  justify-self: stretch !important;
+  border-right: var(--rule);
+  border-bottom: var(--rule);
+}
+
+#receipt > div > div:first-of-type + div .dataframe {
+  margin-top: -1px;
+}
+
+#receipt .dataframe,
+#data table {
+  margin-bottom: 1rem;
+}
+
+#receipt svg path {
+  stroke: var(--medium-grey);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+#receipt .dataframe th,
+#receipt .dataframe td,
+#data th,
+#data td {
+  border-right: var(--rule);
+  border-bottom: var(--rule);
+  padding: 0.15em 0.4em;
 }
 
 @media print {
