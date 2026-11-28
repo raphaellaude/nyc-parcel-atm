@@ -64,3 +64,9 @@ def test_receipt_kiosk_includes_address_and_barcode():
 def test_receipt_off_block_is_404():
     r = client.get(f"/receipt/{OFF_BLOCK[0]}/{OFF_BLOCK[1]}")
     assert r.status_code == 404
+
+
+def test_receipt_lot_without_address():
+    r = client.get("/receipt/40.748186495262104/-73.95663576471603")
+    assert r.status_code == 200
+    assert "<td>26</td>" in r.text
