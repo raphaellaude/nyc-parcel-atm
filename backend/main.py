@@ -311,7 +311,7 @@ def receipt(
         row = cursor.fetchone()
         if row is None:
             return HTMLResponse("Could not find an address!", status_code=404)
-        address = row[0]
+        address = row[0] or ""
         logger.info(f"Address: {address}")
     except Exception as e:
         logger.info(f"Could not find an address: {e}")
