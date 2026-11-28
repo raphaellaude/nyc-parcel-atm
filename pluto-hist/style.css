@@ -275,6 +275,10 @@ h1 {
   overflow-x: auto;
 }
 
+#receipt > p {
+  text-align: left;
+}
+
 #receipt svg {
   max-width: 100%;
   height: auto;
